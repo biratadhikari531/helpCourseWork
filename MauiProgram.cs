@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using helpCoursework.Services;
+using Microsoft.Extensions.Logging;
+
 
 namespace helpCoursework;
 
@@ -15,6 +17,8 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddMauiBlazorWebView();
+		builder.Services.AddSingleton<IUserService, UserService>();
+
 
 #if DEBUG
 		builder.Services.AddBlazorWebViewDeveloperTools();

@@ -1,0 +1,49 @@
+Windows Setup
+Install Visual Studio Code
+Install .NET SDK 9+
+Install the .NET MAUI extension in VS Code
+
+
+Install the MAUI workload:
+
+ dotnet workload install maui
+Create a new MAUI Blazor project:
+
+ dotnet new maui-blazor -n YourAppName
+List available workloads:
+
+ dotnet workload search
+Run the app on Windows:
+
+  dotnet run -f net9.0-windows10.0.19041.0
+
+
+
+macOS Setup
+Install Visual Studio Code
+
+
+Install .NET SDK 9+
+
+
+Install the .NET MAUI extension in VS Code
+
+
+Install Xcode from the App Store
+ (required for MacCatalyst and iOS
+
+
+
+Install the MAUI workload:
+
+sudo  dotnet workload install maui
+Create a new MAUI Blazor project:
+
+ dotnet new maui-blazor -n YourAppName
+List available workloads:
+
+dotnet workload search
+Run the app on MacCatalyst:
+
+dotnet build -t:Run -f net9.0-maccatalyst
+dotnet run -f net9.0-windows10.0.19041.0

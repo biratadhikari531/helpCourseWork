@@ -459,7 +459,6 @@ D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\bundle\helpCoursework.styles.css
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\scopedcss\projectbundle\helpCoursework.bundle.scp.css
-D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\ix0i4bcl32-e5tk7yf482.gz
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\wuh3xkisoe-6gzpyzhau4.gz
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\w14wl1gl0p-8inm30yfxf.gz
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\7vh8dfekyd-8e4k7m2ktk.gz
@@ -475,7 +474,6 @@ D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticweba
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets\msbuild.buildMultiTargeting.helpCoursework.props
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets\msbuild.buildTransitive.helpCoursework.props
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\staticwebassets.pack.json
-D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\ix0i4bcl32-e5tk7yf482.br
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\wuh3xkisoe-6gzpyzhau4.br
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\w14wl1gl0p-8inm30yfxf.br
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\7vh8dfekyd-8e4k7m2ktk.br
@@ -580,3 +578,6 @@ D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\pri.resfil
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\qualifiers.txt.intermediate
 D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\MultipleQualifiersPerDimensionFound.txt
+D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\helpCoursework.sourcelink.json
+D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\ix0i4bcl32-tly80t8h59.gz
+D:\maui\helpCoursework\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\compressed\publish\ix0i4bcl32-tly80t8h59.br
