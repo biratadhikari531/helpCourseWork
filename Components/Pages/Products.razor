@@ -1,0 +1,32 @@
+@page "/products"
+@using helpCoursework.Models
+@using helpCoursework.Data
+@inject NavigationManager NavigationManager
+
+<div class="container">
+    <h2 class="text-center mb-4">Products</h2>
+
+    <div class="row">
+        @foreach (var product in products)
+        {
+            <div class="col-md-4 d-flex justify-content-center mb-4">
+                <ProductCard ProductItem="product" OnClick="@(() => GoToDetails(product.Id))" />
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<Product> products;
+
+    protected override void OnInitialized()
+    {
+        // Fetch products from ProductData (static class)
+        products = ProductData.ProductsList;
+    }
+
+    private void GoToDetails(int productId)
+    {
+        NavigationManager.NavigateTo($"/productDetails/{productId}");
+    }
+}

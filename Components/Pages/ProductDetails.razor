@@ -1,0 +1,90 @@
+@page "/productDetails/{Id:int}"
+@using helpCoursework.Data
+@using helpCoursework.Models
+@inject NavigationManager NavigationManager
+
+<div class="details-container">
+    @if (product == null)
+    {
+        <div class="error-card">
+            <h2>Product Not Found</h2>
+            <p>The product with ID <strong>@Id</strong> does not exist.</p>
+            <button class="btn btn-primary" @onclick="GoBack">Back to products</button>
+        </div>
+    }
+    else
+    {
+        <div class="details-card">
+            <div class="details-header">
+                <button class="btn btn-back" @onclick="GoBack">Back</button>
+                <h2>Product Details</h2>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-image">
+                    @if (!string.IsNullOrEmpty(product.Image))
+                    {
+                        <img src="@product.Image" alt="@product.Name" />
+                    }
+                    else
+                    {
+                        <div class="placeholder-image">PI</div>
+                    }
+                </div>
+
+                <div class="profile-info">
+                    <h1>@product.Name</h1>
+                    <p class="product-id">Product ID: #@product.Id</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Pro</span>
+                    <span class="detail-value">@product.Pro</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Age</span>
+                    <span class="detail-value">@product.Age years</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Phone Number</span>
+                    <span class="detail-value">@product.PhoneNumber</span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(product.Address))
+                {
+                    <div class="detail-item full-width">
+                        <span class="detail-label">Address</span>
+                        <span class="detail-value">@product.Address</span>
+                    </div>
+                }
+
+                <div class="detail-item">
+                    <span class="detail-label">Created Date</span>
+                    <span class="detail-value">@product.CreatedDate.ToString("MMMM dd, yyyy")</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Created Time</span>
+                    <span class="detail-value">@product.CreatedDate.ToString("hh:mm:ss tt")</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Product? product;
+
+    protected override void OnInitialized()
+    {
+        // Fetch product from static ProductData class
+        product = ProductData.ProductsList.FirstOrDefault(p => p.Id == Id);
+    }
+
+    private void GoBack() => NavigationManager.NavigateTo("/products");
+}

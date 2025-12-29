@@ -1,0 +1,26 @@
+@page "/productDetails"
+@using helpCoursework.Models
+@inject NavigationManager NavigationManager
+
+<div class="card product-card" @onclick="OnClick">
+    <img class="card-img-top" src="@ProductItem.Image" alt="@ProductItem.Name" />
+    <div class="card-body text-center">
+        <h5 class="card-title">@ProductItem.Name</h5>
+        <p class="card-text">Price: $@ProductItem.Price</p>
+        <p class="card-text">Likes: @ProductItem.LikesCount</p>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Product ProductItem { get; set; } = new Product();
+    [Parameter] public EventCallback OnClick { get; set; }
+}
+
+
+@code {
+    private void GoToDetails(int productId)
+    {
+
+        NavigationManager.NavigateTo($"/product/{productId}");
+    }
+}

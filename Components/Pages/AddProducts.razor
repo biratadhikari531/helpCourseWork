@@ -1,0 +1,104 @@
+@page "/addproduct"
+
+@using helpCoursework.Models
+@using helpCoursework.Data
+@inject NavigationManager NavigationManager
+
+<div class="add-product-container">
+    <h2>Add New Product</h2>
+
+    <EditForm Model="@newProduct" OnValidSubmit="@HandleValidSubmit" OnInvalidSubmit="@HandleInvalidSubmit">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="validation-summary" />
+
+        <div class="form-card">
+
+            <div class="form-group">
+                <label for="name">Product Name: <span class="required">*</span></label>
+                <InputText id="name" class="form-control" @bind-Value="newProduct.Name" placeholder="Enter product name" />
+                <ValidationMessage For="@(() => newProduct.Name)" />
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price: <span class="required">*</span></label>
+                <InputNumber id="price" class="form-control" @bind-Value="newProduct.Price" placeholder="0.00" />
+                <ValidationMessage For="@(() => newProduct.Price)" />
+            </div>
+
+            <div class="form-group">
+                <label for="image">Image URL: <span class="required">*</span></label>
+                <InputText id="image" type="url" class="form-control" @bind-Value="newProduct.Image"
+                    placeholder="https://example.com/product.jpg" />
+                <ValidationMessage For="@(() => newProduct.Image)" />
+            </div>
+
+            <div class="form-group">
+                <label for="likes">Likes Count:</label>
+                <InputNumber id="likes" class="form-control" @bind-Value="newProduct.LikesCount" placeholder="0" />
+                <ValidationMessage For="@(() => newProduct.LikesCount)" />
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category (Optional):</label>
+                <InputText id="category" class="form-control" @bind-Value="newProduct.Pro" placeholder="Electronics, Audio, etc." />
+                <ValidationMessage For="@(() => newProduct.Pro)" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Product</button>
+                <button type="button" class="btn btn-secondary" @onclick="Cancel">Cancel</button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(statusMessage))
+            {
+                <div class="alert @(isSuccess ? "alert-success" : "alert-danger")">
+                    @statusMessage
+                </div>
+            }
+        </div>
+    </EditForm>
+</div>
+
+@code {
+    private Product newProduct = new Product();
+    private string statusMessage = string.Empty;
+    private bool isSuccess = false;
+
+    private void HandleValidSubmit()
+    {
+        try
+        {
+            // Assign a unique ID from ProductData
+            newProduct.Id = ProductData.NextProductId++;
+            newProduct.CreatedDate = DateTime.Now;
+
+            // Add the new product to the static product list
+            ProductData.ProductsList.Add(newProduct);
+
+            statusMessage = $"Product '{newProduct.Name}' added successfully!";
+            isSuccess = true;
+
+            // Navigate to products page after a short delay
+            Task.Delay(1500).ContinueWith(_ =>
+            {
+                NavigationManager.NavigateTo("/products");
+            });
+        }
+        catch (Exception ex)
+        {
+            statusMessage = $"Error: {ex.Message}";
+            isSuccess = false;
+        }
+    }
+
+    private void HandleInvalidSubmit()
+    {
+        statusMessage = "Please fix the validation errors above.";
+        isSuccess = false;
+    }
+
+    private void Cancel()
+    {
+        NavigationManager.NavigateTo("/products");
+    }
+}
