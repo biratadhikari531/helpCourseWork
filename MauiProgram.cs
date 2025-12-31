@@ -18,6 +18,7 @@ public static class MauiProgram
 
 		builder.Services.AddMauiBlazorWebView();
 		builder.Services.AddSingleton<IUserService, UserService>();
+		builder.Services.AddSingleton<IOurProductService, OurProductService>();
 
 
 #if DEBUG

@@ -1,0 +1,169 @@
+@page "/product-form"
+@page "/product-form/{ProductId:int}"
+@using helpCoursework.Models
+@using helpCoursework.Services
+@inject IOurProductService ProductService
+@inject NavigationManager Navigation
+
+<PageTitle>@pageTitle</PageTitle>
+
+<div class="container">
+    <div class="form-container">
+        <h2>@pageTitle</h2>
+
+        @if (isLoading)
+        {
+            <div class="loading">
+                <p>Loading...</p>
+            </div>
+        }
+        else
+        {
+            <EditForm Model="@currentProduct" OnValidSubmit="@HandleSubmit">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <InputText @bind-Value="currentProduct.ProductName" class="form-control" placeholder="Enter product name" />
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <InputTextArea @bind-Value="currentProduct.Description" class="form-control" placeholder="Enter description" />
+                </div>
+
+                <div class="form-group">
+                    <label>Price *</label>
+                    <InputNumber @bind-Value="currentProduct.Price" class="form-control" placeholder="Enter price" />
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <InputNumber @bind-Value="currentProduct.Quantity" class="form-control" placeholder="Enter quantity" />
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <InputText @bind-Value="currentProduct.Category" class="form-control" placeholder="Enter category" />
+                </div>
+
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <InputText @bind-Value="currentProduct.ImageUrl" class="form-control" placeholder="Enter image URL" />
+                </div>
+
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <div class="error-message">
+                        @errorMessage
+                    </div>
+                }
+
+                <div class="button-group-form">
+                    <button type="submit" class="btn btn-save">
+                        Save
+                    </button>
+                    <button type="button" class="btn btn-cancel" @onclick="Cancel">
+                        Cancel
+                    </button>
+                </div>
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int? ProductId { get; set; }
+
+    private OurProducts currentProduct = new();
+    private bool isLoading = false;
+    private string pageTitle = "Add New Product";
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (ProductId.HasValue)
+        {
+            pageTitle = "Edit Product";
+            isLoading = true;
+
+            try
+            {
+                var product = await ProductService.GetProductByIdAsync(ProductId.Value);
+
+                if (product != null)
+                {
+                    currentProduct = product;
+                }
+                else
+                {
+                    errorMessage = "Product not found!";
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = $"Error loading product: {ex.Message}";
+            }
+            finally
+            {
+                isLoading = false;
+            }
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        if (string.IsNullOrWhiteSpace(currentProduct.ProductName) ||
+            string.IsNullOrWhiteSpace(currentProduct.Description) ||
+            currentProduct.Price <= 0 ||
+            currentProduct.Quantity < 0 ||
+            string.IsNullOrWhiteSpace(currentProduct.Category))
+        {
+            errorMessage = "Please fill all required fields (*) correctly.";
+            return;
+        }
+
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        var page = Application.Current?.Windows.FirstOrDefault()?.Page;
+        if (page == null)
+            return;
+
+        try
+        {
+            if (ProductId.HasValue)
+            {
+                var updatedProduct = await ProductService.UpdateProductAsync(ProductId.Value, currentProduct);
+
+                if (updatedProduct != null)
+                {
+                    await page.DisplayAlert("Success", "Product updated successfully!", "OK");
+                    Navigation.NavigateTo("/productsList");
+                }
+                else
+                {
+                    errorMessage = "Failed to update product.";
+                }
+            }
+            else
+            {
+                await ProductService.AddProductAsync(currentProduct);
+                await page.DisplayAlert("Success", "Product added successfully!", "OK");
+                Navigation.NavigateTo("/productsList");
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/productsList");
+    }
+}

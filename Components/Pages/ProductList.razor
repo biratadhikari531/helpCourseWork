@@ -1,0 +1,159 @@
+@page "/productsList"
+@using helpCoursework.Models
+@using helpCoursework.Services
+@inject IOurProductService ProductService
+@inject NavigationManager Navigation
+
+<PageTitle>Product List</PageTitle>
+
+<div class="container">
+    <div class="header">
+        <h1>Product Management System</h1>
+        <p class="subtitle">Service Layer with Dependency Injection Demo</p>
+    </div>
+
+    @* Loading indicator *@
+    @if (isLoading)
+    {
+        <div class="loading">
+            <p>Loading products...</p>
+        </div>
+    }
+    else if (products == null || !products.Any())
+    {
+        <div class="no-data">
+            <p>No products found.</p>
+        </div>
+    }
+    else
+    {
+        <div class="product-grid">
+            @foreach (var product in products)
+            {
+                <div class="product-card">
+                    <div class="product-info">
+                        <h3>@product.ProductName</h3>
+                        <p class="detail">@product.Description</p>
+                        <p class="detail">Category: @product.Category</p>
+                        <p class="detail">Price: $@product.Price</p>
+                        <p class="detail">Quantity: @product.Quantity</p>
+
+                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.ProductName" class="product-image" />
+                        }
+
+                        <p class="id-badge">ID: @product.Id</p>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-edit" @onclick="() => EditProduct(product.Id)">
+                            Edit
+                        </button>
+                        <button class="btn btn-delete" @onclick="() => DeleteProduct(product.Id)">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="action-bar">
+        <button class="btn btn-add" @onclick="AddNewProduct">
+            Add New Product
+        </button>
+    </div>
+</div>
+
+@code {
+    private List<OurProducts>? products;
+    private bool isLoading = true;
+
+    /// <summary>
+    /// Called when the component is initialized
+    /// </summary>
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProductsAsync();
+    }
+
+    /// <summary>
+    /// Load all products using the injected service
+    /// </summary>
+    private async Task LoadProductsAsync()
+    {
+        isLoading = true;
+
+        try
+        {
+            products = await ProductService.GetProductsAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading products: {ex.Message}");
+            products = new List<OurProducts>();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    /// <summary>
+    /// Navigate to the form to add a new product
+    /// </summary>
+    private void AddNewProduct()
+    {
+        Navigation.NavigateTo("/product-form");
+    }
+
+    /// <summary>
+    /// Navigate to the form to edit an existing product
+    /// </summary>
+    private void EditProduct(int productId)
+    {
+        Navigation.NavigateTo($"/product-form/{productId}");
+    }
+
+    /// <summary>
+    /// Delete a product after confirmation
+    /// </summary>
+    private async Task DeleteProduct(int productId)
+    {
+        var product = products?.FirstOrDefault(p => p.Id == productId);
+        if (product == null)
+            return;
+
+        var page = Application.Current?.Windows.FirstOrDefault()?.Page;
+        if (page == null)
+            return;
+
+        var confirmed = await page.DisplayAlert(
+            "Confirm Delete",
+            $"Are you sure you want to delete {product.ProductName}?",
+            "Yes",
+            "No");
+
+        if (!confirmed)
+            return;
+
+        try
+        {
+            var success = await ProductService.DeleteProductAsync(productId);
+
+            if (success)
+            {
+                await page.DisplayAlert("Success", "Product deleted successfully!", "OK");
+                await LoadProductsAsync();
+            }
+            else
+            {
+                await page.DisplayAlert("Error", "Failed to delete product.", "OK");
+            }
+        }
+        catch (Exception ex)
+        {
+            await page.DisplayAlert("Error", ex.Message, "OK");
+        }
+    }
+}
